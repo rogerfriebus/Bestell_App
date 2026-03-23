@@ -1,0 +1,142 @@
+.basketSticky {
+  position: sticky;
+  top: 24px;
+  padding: 28px 24px;
+  border-radius: 26px;
+  background-color: #33302f;
+  color: white;
+}
+
+.basketTitle {
+  margin: 0 0 24px;
+  text-align: center;
+  font-size: 26px;
+}
+
+.basketPlaceholder {
+  display: flex;
+  min-height: 520px;
+  padding: 24px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  color: #f2e7dc;
+}
+
+.basketPlaceholder p {
+  margin: 0;
+  font-size: 18px;
+}
+
+.emptyBasketImage {
+  width: 110px;
+  margin-top: 28px;
+  object-fit: contain;
+}
+
+.basketItems {
+  display: flex;
+  max-height: 320px;
+  margin-bottom: 24px;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.basketItems::-webkit-scrollbar {
+  width: 6px;
+}
+
+.basketItems::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background-color: #d7bfae;
+}
+
+.basketItem {
+  position: relative;
+  padding: 18px 16px;
+  border-radius: 18px;
+  background-color: #efe0d4;
+  color: #33302f;
+}
+
+.basketItemTop {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+
+.basketItemName {
+  max-width: 190px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.basketItemPrice {
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.basketItemBottom {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.basketAction {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: transparent;
+  color: #33302f;
+  font-size: 18px;
+  padding: 0;
+}
+
+.basketAmount {
+  min-width: 20px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.basketSummary {
+  font-size: 18px;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.summaryDivider {
+  height: 1px;
+  margin: 16px 0;
+  background-color: white;
+}
+
+.totalRow {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.buyButton {
+  width: 100%;
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-radius: 999px;
+  background-color: #ef7e1a;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+}

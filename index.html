@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bestell App</title>
+
+    <link rel="icon" type="image/png" href="./assets/ui/favicon.png?v=6" />
+
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/layout.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+    <link rel="stylesheet" href="./styles/basket.css" />
+    <link rel="stylesheet" href="./styles/overlays.css" />
+    <link rel="stylesheet" href="./styles/mobile.css" />
+
+    <script src="./scripts/db.js" defer></script>
+    <script src="./scripts/template.js" defer></script>
+    <script src="./scripts/script.js" defer></script>
+  </head>
+  <body onload="init()">
+    <header class="header">
+      <div class="headerContent contentLimit">
+        <img
+          class="headerLogo"
+          src="./assets/ui/logo-header.png"
+          alt="Bestell App Logo"
+        />
+        <button class="menuButton" type="button" aria-label="Menü">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="heroSection" class="heroSection"></section>
+
+      <section class="restaurantSection contentLimit">
+        <div id="restaurantInfo"></div>
+      </section>
+
+      <div class="contentWrapper contentLimit">
+        <section class="menuSection">
+          <div id="menuContent"></div>
+        </section>
+
+        <aside class="basketSection">
+          <div id="basketContent" class="basketSticky"></div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footerContent contentLimit">
+        <a href="#">© 2025 BurgerHouse</a>
+        <a href="#">Imprint</a>
+        <a href="#">Cookie Preferences</a>
+      </div>
+    </footer>
+
+    <nav class="mobileNav">
+      <a class="mobileNavLink" href="#" aria-label="Home">
+        <img src="./assets/ui/home-icon.png" alt="Home" />
+      </a>
+
+      <a class="mobileNavLink" href="#" aria-label="Profil">
+        <img src="./assets/ui/profile-icon.png" alt="Profil" />
+      </a>
+
+      <a class="mobileNavLink" href="#" aria-label="Restaurant">
+        <img src="./assets/ui/restaurant-icon.png" alt="Restaurant" />
+      </a>
+
+      <button
+        class="mobileCartButton"
+        type="button"
+        aria-label="Warenkorb öffnen"
+        onclick="openMobileBasket()"
+      >
+        <img src="./assets/ui/orders-icon.png" alt="Warenkorb" />
+        <span id="mobileCartCount" class="mobileCartCount">0</span>
+      </button>
+    </nav>
+
+    <div
+      id="mobileBasketOverlay"
+      class="overlay dNone"
+      onclick="closeMobileBasket(event)"
+    >
+      <div class="overlayBox basketOverlayBox" onclick="stopOverlayClose(event)">
+        <button
+          class="closeOverlayButton"
+          type="button"
+          aria-label="Schließen"
+          onclick="closeMobileBasketDirect()"
+        >
+          ✕
+        </button>
+        <div id="mobileBasketContent"></div>
+      </div>
+    </div>
+
+    <div
+      id="confirmationOverlay"
+      class="overlay dNone"
+      onclick="closeConfirmation(event)"
+    >
+      <div class="overlayBox confirmationBox" onclick="stopOverlayClose(event)">
+        <button
+          class="closeOverlayButton"
+          type="button"
+          aria-label="Schließen"
+          onclick="closeConfirmationDirect()"
+        >
+          ✕
+        </button>
+        <div class="confirmationIcon">🚚</div>
+        <h2>Order confirmed!</h2>
+        <p>Your food is on the way!</p>
+      </div>
+    </div>
+  </body>
+</html>
